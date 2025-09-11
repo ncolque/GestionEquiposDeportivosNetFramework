@@ -4,6 +4,7 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
+using System.Web.Http;
 using WebApi.Models;
 
 namespace WebApi.Data
@@ -42,7 +43,8 @@ namespace WebApi.Data
             return listaJugadores;
         }
 
-        public async Task<Jugador> Obtener(long Id) {
+        public async Task<Jugador> Obtener(long Id)
+        {
             Jugador jugador = new Jugador();
 
             using (var conn = new SqlConnection(ConexionBD.ConexionString))
@@ -65,7 +67,7 @@ namespace WebApi.Data
                                 NivelHabilidad = Convert.ToInt32(reader["NivelHabilidad"]),
                                 Posicion = reader["Posicion"].ToString(),
                                 Cumpleano = Convert.ToDateTime(reader["Cumpleano"].ToString())
-                            };                                                           
+                            };
                         }
                     }
                 }
@@ -73,7 +75,27 @@ namespace WebApi.Data
             return jugador;
         }
 
+        public async Task<bool> Crear(Jugador jugador)
+        {
+            bool respuesta = true;
 
+            using (var conn = new SqlConnection(ConexionBD.ConexionString))
+            {
+                await conn.OpenAsync();
+
+                using (var cmd = new SqlCommand("SP_Jugador_Crear", conn))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@Nombre", jugador.Nombre);
+                    cmd.Parameters.AddWithValue("@NivelHabilidad", jugador.NivelHabilidad);
+                    cmd.Parameters.AddWithValue("@Posicion", jugador.Posicion);
+                    cmd.Parameters.AddWithValue("@Cumpleano", jugador.Cumpleano);
+
+                    respuesta = await cmd.ExecuteNonQueryAsync() > 0 ? true : false;
+                }
+            }
+            return respuesta;
+        }
 
     }
 }

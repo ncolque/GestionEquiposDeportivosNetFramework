@@ -23,7 +23,7 @@ namespace WebApi.Controllers
             if (jugadores.Count == 0)
             {
                 return NotFound();
-            }                
+            }
             return Ok(jugadores);
         }
 
@@ -35,6 +35,16 @@ namespace WebApi.Controllers
                 return NotFound();
             }
             return Ok(jugador);
+        }
+
+        public async Task<IHttpActionResult> Post([FromBody] Jugador jugador)
+        {
+            bool resp = await _jugadorData.Crear(jugador);
+            if (!resp)
+            {
+                return BadRequest();
+            }
+            return Ok();
         }
     }
 }
