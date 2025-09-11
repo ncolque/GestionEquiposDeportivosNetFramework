@@ -16,14 +16,25 @@ namespace WebApi.Controllers
             _jugadorData = new JugadorData();
         }
 
-        public async Task<IHttpActionResult> GetListar()
+        public async Task<IHttpActionResult> Get()
         {
             List<Jugador> jugadores = await _jugadorData.Listar();
 
             if (jugadores.Count == 0)
+            {
                 return NotFound();
-
+            }                
             return Ok(jugadores);
+        }
+
+        public async Task<IHttpActionResult> Get(long Id)
+        {
+            Jugador jugador = await _jugadorData.Obtener(Id);
+            if (jugador == null)
+            {
+                return NotFound();
+            }
+            return Ok(jugador);
         }
     }
 }

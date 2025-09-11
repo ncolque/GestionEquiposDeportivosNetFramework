@@ -42,6 +42,36 @@ namespace WebApi.Data
             return listaJugadores;
         }
 
+        public async Task<Jugador> Obtener(long Id) {
+            Jugador jugador = new Jugador();
+
+            using (var conn = new SqlConnection(ConexionBD.ConexionString))
+            {
+                await conn.OpenAsync();
+
+                using (var cmd = new SqlCommand("SP_Jugador_Obtener2", conn))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@Id", Id);
+
+                    using (var reader = await cmd.ExecuteReaderAsync())
+                    {
+                        while (await reader.ReadAsync())
+                        {
+                            jugador = new Jugador
+                            {
+                                Id = Convert.ToInt64(reader["Id"]),
+                                Nombre = reader["Nombre"].ToString(),
+                                NivelHabilidad = Convert.ToInt32(reader["NivelHabilidad"]),
+                                Posicion = reader["Posicion"].ToString(),
+                                Cumpleano = Convert.ToDateTime(reader["Cumpleano"].ToString())
+                            };                                                           
+                        }
+                    }
+                }
+            }
+            return jugador;
+        }
 
 
 
