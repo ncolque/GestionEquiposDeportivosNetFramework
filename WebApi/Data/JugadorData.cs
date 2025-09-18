@@ -97,5 +97,29 @@ namespace WebApi.Data
             return respuesta;
         }
 
+        public async Task<bool> Editar(Jugador jugador)
+        {
+            bool respuesta = true;
+
+            using (var conn = new SqlConnection(ConexionBD.ConexionString))
+            {
+                await conn.OpenAsync();
+
+                using (var cmd = new SqlCommand("SP_Jugador_Editar", conn))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@Id", jugador.Id);
+                    cmd.Parameters.AddWithValue("@Nombre", jugador.Nombre);
+                    cmd.Parameters.AddWithValue("@NivelHabilidad", jugador.NivelHabilidad);
+                    cmd.Parameters.AddWithValue("@Posicion", jugador.Posicion);
+                    cmd.Parameters.AddWithValue("@Cumpleano", jugador.Cumpleano);
+
+                    respuesta = await cmd.ExecuteNonQueryAsync() > 0 ? true : false;
+                }
+            }
+            return respuesta;
+        }
+
+
     }
 }

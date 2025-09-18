@@ -46,5 +46,15 @@ namespace WebApi.Controllers
             }
             return Ok();
         }
+
+        public async Task<IHttpActionResult> Put([FromBody] Jugador jugador)
+        {
+            bool resp = await _jugadorData.Editar(jugador);
+            if (!resp)
+            {
+                return NotFound();
+            }
+            return Ok();
+        }
     }
 }
