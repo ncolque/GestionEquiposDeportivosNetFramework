@@ -56,5 +56,17 @@ namespace WebApi.Controllers
             }
             return Ok();
         }
+
+        public async Task<IHttpActionResult> Delete(long Id)
+        {
+            bool resp = await _jugadorData.Eliminar(Id);
+            if (!resp)
+            {
+                return NotFound();
+            }
+            return Ok();
+        }
+
+
     }
 }

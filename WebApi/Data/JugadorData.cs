@@ -120,6 +120,23 @@ namespace WebApi.Data
             return respuesta;
         }
 
+        public async Task<bool> Eliminar(long Id)
+        {
+            bool respuesta = true;
 
+            using (var conn = new SqlConnection(ConexionBD.ConexionString))
+            {
+                await conn.OpenAsync();
+
+                using (var cmd = new SqlCommand("SP_Jugador_Eliminar", conn))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@Id", Id);
+
+                    respuesta = await cmd.ExecuteNonQueryAsync() > 0 ? true : false;
+                }
+            }
+            return respuesta;
+        }
     }
 }
