@@ -2,9 +2,7 @@
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
-using System.Runtime.InteropServices;
 using System.Threading.Tasks;
-using System.Web.Http;
 using WebApi.Models;
 
 namespace WebApi.Data
@@ -51,7 +49,7 @@ namespace WebApi.Data
             {
                 await conn.OpenAsync();
 
-                using (var cmd = new SqlCommand("SP_Jugador_Obtener2", conn))
+                using (var cmd = new SqlCommand("SP_Jugador_Obtener_Por_Id", conn))
                 {
                     cmd.CommandType = CommandType.StoredProcedure;
                     cmd.Parameters.AddWithValue("@Id", Id);
